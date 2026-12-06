@@ -1,3 +1,5 @@
+<img src="airrelay-logo.png" alt="AirRelay logo" width="96" height="96">
+
 # AirRelay
 
 AirRelay streams Windows system audio to AirPlay and RAOP speakers on your local network. It runs in the system tray and supports multiple speakers with independent volume controls.

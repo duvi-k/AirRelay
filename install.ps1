@@ -125,11 +125,7 @@ function Install-ProgramFiles {
         Write-Warning "The source has no _internal folder; the exe may not start."
     }
 
-    $readme = Join-Path $From "README.md"
-    if (Test-Path -LiteralPath $readme) {
-        Copy-Item -LiteralPath $readme -Destination (Join-Path $ProgramDir "README.md") -Force
-    }
-    foreach ($document in @("LICENSE", "THIRD-PARTY-NOTICES.md")) {
+    foreach ($document in @("README.md", "airrelay-logo.png", "LICENSE", "THIRD-PARTY-NOTICES.md")) {
         $path = Join-Path $From $document
         if (Test-Path -LiteralPath $path) {
             Copy-Item -LiteralPath $path -Destination (Join-Path $ProgramDir $document) -Force

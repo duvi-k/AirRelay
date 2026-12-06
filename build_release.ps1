@@ -156,10 +156,9 @@ try {
         Remove-Item -LiteralPath $logDir -Recurse -Force
     }
 
-    Copy-Item -LiteralPath (Join-Path $root "README.md") -Destination $stage
     # Ship the installer so an extracted ZIP can install itself.
     Copy-Item -LiteralPath (Join-Path $root "install.ps1") -Destination $stage
-    foreach ($document in @("LICENSE", "THIRD-PARTY-NOTICES.md")) {
+    foreach ($document in @("README.md", "airrelay-logo.png", "LICENSE", "THIRD-PARTY-NOTICES.md")) {
         $source = Join-Path $root $document
         if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
             throw "Missing $document next to build_release.ps1"
