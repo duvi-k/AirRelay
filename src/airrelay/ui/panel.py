@@ -41,8 +41,9 @@ from airrelay.theme import (
     PANEL_W,
     WARN,
 )
-from airrelay.tray import write_icon_file
+from airrelay.tray import make_app_icon, write_icon_file
 from airrelay.ui.panel_window import PanelController
+from airrelay.ui.settings_window import SettingsWindow
 from airrelay.widgets import Choice, Fader, PanelWindow, Scope, Toggle, ellipsize
 
 
@@ -108,12 +109,13 @@ class PanelView:
         panel.withdraw()
         panel.title(APP_NAME)
         panel.geometry(f"{PANEL_W}x{PANEL_H}")
-        panel.configure(fg_color=BG)
+        panel.configure(fg_color=LINE_STRONG)
         panel.protocol("WM_DELETE_WINDOW", panel.withdraw)
         panel.bind("<Escape>", lambda _e: self.app.panel_ctl.on_escape())
         panel.bind("<Deactivate>", lambda _e: self.app.panel_ctl.on_deactivate())
-        shell = ctk.CTkFrame(panel, fg_color=BG, corner_radius=0, border_width=1, border_color=LINE_STRONG)
-        shell.pack(fill="both", expand=True)
+        # Reserve the outline outside the content so the device scrollbar cannot cover it.
+        shell = ctk.CTkFrame(panel, fg_color=BG, corner_radius=0, border_width=0)
+        shell.pack(fill="both", expand=True, padx=1, pady=1)
 
         header = ctk.CTkFrame(shell, fg_color="transparent")
         header.pack(fill="x", padx=16, pady=(14, 10))
@@ -147,7 +149,7 @@ class PanelView:
         if not self.app._start_hidden:
             self.app.root.after(300, lambda: self.app.panel_ctl.show())
 
-        settings = ctk.CTkToplevel(self.app.root)
+        settings = SettingsWindow(self.app.root)
         self.settings_win = settings
         settings.withdraw()
         settings.title("Settings")
@@ -158,10 +160,42 @@ class PanelView:
         settings.protocol("WM_DELETE_WINDOW", settings.withdraw)
         if self.ico_path:
             settings.after(250, lambda: settings.iconbitmap(self.ico_path))
+        self._settings_header(settings)
         self._settings_page(settings).pack(fill="both", expand=True, pady=(12, 12))
         settings.update_idletasks()
         PanelController.center_on_work_area(settings)
         settings.withdraw()
+
+    def _settings_header(self, window: SettingsWindow) -> None:
+        header = ctk.CTkFrame(window, fg_color=BG, corner_radius=0)
+        header.pack(fill="x")
+        icon = ctk.CTkImage(make_app_icon(True), size=(14, 14))
+        mark = ctk.CTkLabel(header, text="", image=icon, width=14, height=36)
+        mark.pack(side="left", padx=(16, 8))
+        title = self.label(header, "Settings", 13, weight="bold", anchor="w", height=36)
+        title.pack(side="left", fill="x", expand=True)
+        for widget in (header, mark, title):
+            widget.bind("<ButtonPress-1>", window.start_move)
+            widget.bind("<Double-Button-1>", window.toggle_maximize)
+
+        def caption_button(glyph: str, command) -> ctk.CTkButton:
+            button = ctk.CTkButton(header, text=glyph, command=command, font=("Segoe MDL2 Assets", 10),
+                                   width=44, height=36, corner_radius=0, border_width=0, fg_color=BG,
+                                   text_color=INK, hover_color=HOVER)
+            button.pack(side="left")
+            return button
+
+        caption_button("\ue921", window.iconify)
+        maximize = caption_button("\ue922", window.toggle_maximize)
+        caption_button("\ue8bb", window.withdraw)
+
+        def sync_maximize_icon(event) -> None:
+            if event.widget is window:
+                glyph = "\ue923" if window.state() == "zoomed" else "\ue922"
+                if maximize.cget("text") != glyph:
+                    maximize.configure(text=glyph)
+
+        window.bind("<Configure>", sync_maximize_icon, add="+")
 
     def _devices_page(self, root) -> ctk.CTkFrame:
         page = ctk.CTkFrame(root, fg_color="transparent", corner_radius=0)

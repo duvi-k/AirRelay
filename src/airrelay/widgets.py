@@ -419,10 +419,12 @@ class Choice(ctk.CTkFrame):
     """Segmented selector with an inverted selected cell."""
 
     def __init__(self, parent, values: list[str], command=None, height: int = BTN_H, font=None) -> None:
-        super().__init__(parent, fg_color=LINE_STRONG, corner_radius=0, border_width=0)
+        super().__init__(parent, fg_color=LINE_STRONG, bg_color=LINE_STRONG, corner_radius=0, border_width=0)
         self._cmd, self._value, self._buttons = command, None, {}
         for i, v in enumerate(values):
+            # Fill odd-sized cells too. A spare canvas pixel would widen the shared divider.
             b = ctk.CTkButton(self, text=v, width=1, height=height, corner_radius=0, border_width=0, font=font,
+                              round_width_to_even_numbers=False, round_height_to_even_numbers=False,
                               hover_color=HOVER, command=lambda v=v: self._click(v))
             b.grid(row=0, column=i, sticky="ew", padx=(1 if i == 0 else 0, 1), pady=1)
             self.columnconfigure(i, weight=1, uniform="choice")
@@ -440,7 +442,8 @@ class Choice(ctk.CTkFrame):
         self._value = value
         for v, b in self._buttons.items():
             selected = v == value
-            b.configure(fg_color=INK if selected else BG, text_color=BG if selected else MUTED,
+            fill = INK if selected else BG
+            b.configure(fg_color=fill, bg_color=fill, text_color=BG if selected else MUTED,
                         hover_color=INK if selected else HOVER)
 
     def get(self) -> str | None:
