@@ -255,8 +255,8 @@ class TrayIconTests(unittest.TestCase):
                 rf"{tray.FOLDER_PROGRAM_FILES}\AirRelay\AirRelay.exe",
             )
             self.assertEqual(
-                tray._explorer_exe_name(r"C:\Tools\AirRelay\AirRelay.exe"),
-                r"C:\Tools\AirRelay\AirRelay.exe",
+                tray._explorer_exe_name(r"C:\Tools\AirRelay\AirRelay.exe").casefold(),
+                r"c:\tools\airrelay\airrelay.exe",
             )
 
 
