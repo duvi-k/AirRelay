@@ -1,0 +1,27 @@
+AirRelay — Windows system audio to AirPlay
+
+Copyright (c) 2026 AirRelay. All rights reserved.
+
+This software is provided for personal learning and research use.
+
+Permission is granted to download, build from the published source and run this
+software for personal, non-commercial use.
+
+You may not, without prior written permission from the copyright holder:
+
+  - redistribute this software or any build of it, in whole or in part;
+  - sell, rent, sublicense or otherwise make it available for a fee;
+  - distribute modified versions under the AirRelay name or icon.
+
+The source code is published so the build can be reproduced and audited, not as
+a grant of redistribution rights.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Third-party components are distributed under their own licenses; see
+THIRD-PARTY-NOTICES.md and the licenses/ folder of a release build.

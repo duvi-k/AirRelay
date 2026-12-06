@@ -1,0 +1,27 @@
+# Tooling configuration only. AirRelay ships as a PyInstaller build rather than
+# an installable package, so there is deliberately no [project] table: the one
+# authoritative version lives in src/airrelay/config.py (APP_VERSION) and the
+# build generates the Windows version resource from it.
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["airrelay"]
+
+[tool.vulture]
+min_confidence = 80
+paths = ["src", "tests"]
+
+[tool.pyright]
+include = ["src/airrelay", "src/main.py"]
+exclude = ["**/__pycache__"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.13"
+typeCheckingMode = "basic"
